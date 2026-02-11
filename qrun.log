@@ -1,0 +1,186 @@
+QuestaSim-64 qrun 2025.2 Utility 2025.05 May 31 2025
+Start time: 09:43:33 on Feb 11,2026
+qrun -batch -access=rw+/. -uvmhome uvm-1.2 -timescale 1ns/1ns -mfcu design.sv testbench.sv -voptargs="+acc=npr" -do " run -all; exit" 
+** Note: (qrun-220) 'modelsim.ini' is used as the ini file.
+Creating library 'qrun.out/work'.
+Mapping library 'mtiUvm' to 'qrun.out/work'.
+** Note: (vmap-220) 'modelsim.ini' is used as the ini file.
+QuestaSim-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+Start time: 09:43:33 on Feb 11,2026
+vlog -timescale 1ns/1ns -mfcu -ccflags "-Wno-missing-declarations" -ccflags "-Wno-maybe-uninitialized" -ccflags "-Wno-return-type" -ccflags "-DQUESTA" /usr/share/questa/questasim/verilog_src/uvm-1.2/src/dpi/uvm_dpi.cc /usr/share/questa/questasim/verilog_src/uvm-1.2/src/uvm_pkg.sv /usr/share/questa/questasim/verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv design.sv testbench.sv -work qrun.out/work "+incdir+/usr/share/questa/questasim/verilog_src/uvm-1.2/src" -statslog qrun.out/stats_log -csession=incr 
+** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+-- Compiling package uvm_pkg (uvm-1.2 Built-in)
+-- Compiling package questa_uvm_pkg
+-- Importing package uvm_pkg (uvm-1.2 Built-in)
+-- Compiling module fsm
+-- Compiling package uvm_pkg_sv_unit
+-- Importing package uvm_pkg (uvm-1.2 Built-in)
+-- Compiling module fsm_101
+-- Compiling interface fsm_if
+-- Compiling module top
+
+Top level modules:
+	fsm
+	top
+** Note: (vlog-7082) For C/C++ auto compile, choosing compiler /usr/bin/g++ set from the PATH environment variable.
+-- Compiling DPI/PLI C++ file /usr/share/questa/questasim/verilog_src/uvm-1.2/src/dpi/uvm_dpi.cc
+End time: 09:43:37 on Feb 11,2026, Elapsed time: 0:00:04
+Errors: 0, Warnings: 0
+QuestaSim-64 vopt 2025.2 Compiler 2025.05 May 31 2025
+** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+Start time: 09:43:37 on Feb 11,2026
+vopt -access=rw+/. -timescale 1ns/1ns -mfcu "+acc=npr" -findtoplevels qrun.out/work+2+ -work qrun.out/work -statslog qrun.out/stats_log -csession=incr -o qrun_opt -csessionid=3 
+** Note: (vopt-220) 'modelsim.ini' is used as the ini file.
+
+Top level modules:
+	fsm
+	top
+
+Analyzing design...
+-- Loading module fsm
+-- Loading module top
+-- Loading package questa_uvm_pkg
+-- Loading interface fsm_if
+-- Loading module fsm_101
+Optimizing 8 design-units (inlining 0/4 module instances):
+-- Optimizing package uvm_pkg (uvm-1.2 Built-in)(fast)
+-- Optimizing package questa_uvm_pkg(fast)
+-- Optimizing package uvm_pkg_sv_unit(fast)
+-- Optimizing module fsm_101(fast)
+-- Optimizing module fsm(fast)
+-- Optimizing module top(fast)
+-- Optimizing interface fsm_if(fast__2)
+-- Optimizing interface fsm_if(fast)
+Optimized design name is qrun_opt
+End time: 09:43:47 on Feb 11,2026, Elapsed time: 0:00:10
+Errors: 0, Warnings: 1
+# ** Note: (vsim-220) 'modelsim.ini' is used as the ini file.
+# vsim -batch -lib qrun.out/work -do " run -all; exit" -statslog qrun.out/stats_log qrun_opt -appendlog -l qrun.log 
+# Start time: 09:43:48 on Feb 11,2026
+# Loading /tmp/root@ef169973e777_dpi_36/linux_x86_64_gcc-11/export_tramp.so
+# //  Questa Sim-64
+# //  Version 2025.2 linux_x86_64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading sv_std.std
+# Loading work.fsm_if(fast)
+# Loading work.uvm_pkg(fast)
+# Loading work.uvm_pkg_sv_unit(fast)
+# Loading work.questa_uvm_pkg(fast)
+# Loading work.fsm(fast)
+# Loading work.top(fast)
+# Loading work.fsm_if(fast__2)
+# Loading work.fsm_101(fast)
+# ** Note: (vsim-7082) For C/C++ auto compile, choosing compiler /usr/bin/g++ set from the PATH environment variable.
+# Compiling /tmp/root@ef169973e777_dpi_36/linux_x86_64_gcc-11/exportwrapper.c
+# Loading /tmp/root@ef169973e777_dpi_36/linux_x86_64_gcc-11/vsim_auto_compile.so
+# 
+# run -all
+# UVM_INFO /usr/share/questa/questasim/verilog_src/uvm-1.2/src/base/uvm_root.svh(392) @ 0: reporter [UVM/RELNOTES] 
+# ----------------------------------------------------------------
+# UVM-1.2
+# (C) 2007-2014 Mentor Graphics Corporation
+# (C) 2007-2014 Cadence Design Systems, Inc.
+# (C) 2006-2014 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# (C) 2013-2014 NVIDIA Corporation
+# ----------------------------------------------------------------
+# 
+#   ***********       IMPORTANT RELEASE NOTES         ************
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_NO_DEPRECATED undefined.
+#   See http://www.eda.org/svdb/view.php?id=3313 for more details.
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+#   See http://www.eda.org/svdb/view.php?id=3770 for more details.
+# 
+#       (Specify +UVM_NO_RELNOTES to turn off this notice)
+# 
+# UVM_INFO /usr/share/questa/questasim/verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(277) @ 0: reporter [Questa UVM] QUESTA_UVM-1.2.3
+# UVM_INFO /usr/share/questa/questasim/verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(278) @ 0: reporter [Questa UVM]  questa_uvm::init(+struct)
+# UVM_INFO @ 0: reporter [RNTST] Running test fsm_test...
+# UVM_INFO testbench.sv(260) @ 5000: uvm_test_top.env.sb [SB] din=0 sres=1 dout=0 state=0
+# UVM_INFO testbench.sv(260) @ 15000: uvm_test_top.env.sb [SB] din=0 sres=0 dout=0 state=0
+# UVM_INFO testbench.sv(260) @ 25000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=0
+# UVM_INFO testbench.sv(260) @ 35000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 45000: uvm_test_top.env.sb [SB] din=0 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 55000: uvm_test_top.env.sb [SB] din=0 sres=0 dout=0 state=10
+# UVM_INFO testbench.sv(260) @ 65000: uvm_test_top.env.sb [SB] din=0 sres=0 dout=0 state=0
+# UVM_INFO testbench.sv(260) @ 75000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=0
+# UVM_INFO testbench.sv(260) @ 85000: uvm_test_top.env.sb [SB] din=0 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 95000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=1 state=10
+# UVM_INFO testbench.sv(260) @ 105000: uvm_test_top.env.sb [SB] din=0 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 115000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=1 state=10
+# UVM_INFO testbench.sv(260) @ 125000: uvm_test_top.env.sb [SB] din=0 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 135000: uvm_test_top.env.sb [SB] din=0 sres=0 dout=0 state=10
+# UVM_INFO testbench.sv(260) @ 145000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=0
+# UVM_INFO testbench.sv(260) @ 155000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 165000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 175000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 185000: uvm_test_top.env.sb [SB] din=0 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 195000: uvm_test_top.env.sb [SB] din=0 sres=0 dout=0 state=10
+# UVM_INFO testbench.sv(260) @ 205000: uvm_test_top.env.sb [SB] din=0 sres=0 dout=0 state=0
+# UVM_INFO testbench.sv(260) @ 215000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=0
+# UVM_INFO testbench.sv(260) @ 225000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 235000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 245000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 255000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 265000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 275000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 285000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 295000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 305000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 315000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 325000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 335000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 345000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 355000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 365000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 375000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 385000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 395000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 405000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 415000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 425000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO testbench.sv(260) @ 435000: uvm_test_top.env.sb [SB] din=1 sres=0 dout=0 state=1
+# UVM_INFO /usr/share/questa/questasim/verilog_src/uvm-1.2/src/base/uvm_objection.svh(1270) @ 435000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+# UVM_INFO testbench.sv(236) @ 435000: uvm_test_top.env.agent.mon [COV] FSM Coverage = 100.00%
+# UVM_INFO /usr/share/questa/questasim/verilog_src/uvm-1.2/src/base/uvm_report_server.svh(847) @ 435000: reporter [UVM/REPORT/SERVER] 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO :   50
+# UVM_WARNING :    0
+# UVM_ERROR :    0
+# UVM_FATAL :    0
+# ** Report counts by id
+# [COV]     1
+# [Questa UVM]     2
+# [RNTST]     1
+# [SB]    44
+# [TEST_DONE]     1
+# [UVM/RELNOTES]     1
+# 
+# ** Note: $finish    : /usr/share/questa/questasim/verilog_src/uvm-1.2/src/base/uvm_root.svh(517)
+#    Time: 435 ns  Iteration: 68  Instance: /top
+# End time: 09:43:50 on Feb 11,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 0
+End time: 09:43:50 on Feb 11,2026, Elapsed time: 0:00:17
+*** Summary *********************************************
+    qrun: Errors:   0, Warnings:   0
+    vlog: Errors:   0, Warnings:   0
+    vopt: Errors:   0, Warnings:   1
+    vsim: Errors:   0, Warnings:   0
+  Totals: Errors:   0, Warnings:   1
